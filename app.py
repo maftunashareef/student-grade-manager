@@ -8,30 +8,36 @@ students = []
 def index():
     if request.method == 'POST':
         name = request.form['name']
-        grade = int(request.form['grade'])
-        students.append({'name': name, 'grade': grade})
-        return render_template_string('''
-            <html>
-            <head>
-                <title>Student Records</title>
-            </head>
-            <body>
-                <h1>Student Records</h1>
-                <table>
-                    <tr>
-                        <th>Name</th>
-                        <th>Grade</th>
-                    </tr>
-                    {% for student in students %}
-                    <tr>
-                        <td>{{ student.name }}</td>
-                        <td>{{ student.grade }}</td>
-                    </tr>
-                    {% endfor %}
-                </table>
-            </body>
-            </html>
-        ''', students=students)
+        grade = request.form['grade']
+        try:
+            grade = int(grade)
+            if not name or grade < 0 or grade > 100:
+                return "Invalid input. Please enter a valid name and grade."
+            students.append({'name': name, 'grade': grade})
+            return render_template_string('''
+                <html>
+                <head>
+                    <title>Student Records</title>
+                </head>
+                <body>
+                    <h1>Student Records</h1>
+                    <table>
+                        <tr>
+                            <th>Name</th>
+                            <th>Grade</th>
+                        </tr>
+                        {% for student in students %}
+                        <tr>
+                            <td>{{ student.name }}</td>
+                            <td>{{ student.grade }}</td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                </body>
+                </html>
+            ''', students=students)
+        except ValueError:
+            return "Invalid input. Please enter a valid grade."
     return render_template_string('''
         <html>
         <head>
