@@ -89,5 +89,15 @@ def delete_student(id):
 def registered_students():
     return f"Registered Students: {len(students)}"
 
+@app.route('/passed_students')
+def passed_students():
+    passed_students = [student for student in students if grades.get_status(student['grade']) == 'Passed']
+    return f"Passed Students: {len(passed_students)}"
+
+@app.route('/failed_students')
+def failed_students():
+    failed_students = [student for student in students if grades.get_status(student['grade']) == 'Failed']
+    return f"Failed Students: {len(failed_students)}"
+
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000)
