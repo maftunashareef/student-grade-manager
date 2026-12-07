@@ -1,4 +1,5 @@
-from flask import Flask, render_template_string, request, redirect
+from flask import Flask, render_template_string, request, redirect, jsonify
+import grades
 
 app = Flask(__name__)
 
@@ -98,6 +99,10 @@ def passed_students():
 def failed_students():
     failed_students = [student for student in students if grades.get_status(student['grade']) == 'Failed']
     return f"Failed Students: {len(failed_students)}"
+
+@app.route('/api/students')
+def api_students():
+    return jsonify(students)
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000)
